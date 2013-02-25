@@ -28,6 +28,14 @@ for you, and decimal/hex code point specifiers.
 - URL escaping and unescaping is the same as generic URIs,
     but spaces are changed to `+`.
 
+- JavaScript is escaped as follows:
+ - `\n` - Escape to `"\\n"`
+ - `\r` - Escape to `"\\n"` and skip following `"\n"`
+ - `"`  - Escape to `"\\\""`
+ - `'`  - Escape to `"\\'"`
+ - `/`  - Escape to `"\\/"` only if proceded by `"<"` -- Prevents breakout using `</script>`
+ - `\`  - Escape to `"\\\\"`
+
 **WARNING:** Houdini parses **only** UTF-8 strings, and generates **only**
 UTF-8 strings. If you are using another encoding, you should probably transcode
 *before* passing the buffer to Houdini.

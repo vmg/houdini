@@ -6,6 +6,14 @@
 
 #define ESCAPE_GROW_FACTOR(x) (((x) * 12) / 10)
 
+/**
+ * \n - Escape to "\\n"
+ * \r - Escape to "\\n" and skip following "\n"
+ * "  - Escape to "\\\""
+ * '  - Escape to "\\'"
+ * /  - Escape to "\\/" only if proceded by "<" -- Prevents breakout using </script>
+ * \  - Escape to "\\\\"
+*/
 static const char JS_ESCAPE[] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
